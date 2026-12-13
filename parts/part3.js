@@ -1,4 +1,4 @@
-// ส่วนที่ 3 — เจ้าของ: ________  ฟีเจอร์: ________
+// ส่วนที่ 3 — เจ้าของ: มายด์  ฟีเจอร์: สุ่มเมนูข้าวเที่ยง
 // กติกาของทีม:
 //   1) แก้เฉพาะไฟล์ parts/part3.js และ parts/part3.css เท่านั้น
 //   2) ทำงานเฉพาะใน <section id="part3"> (ตัวแปร root ด้านล่าง)
@@ -11,18 +11,18 @@
 
   // ===== วางโค้ดฟีเจอร์ของคุณแทนที่ตัวอย่างข้างล่างนี้ =====
   root.innerHTML = `
-    <h2 class="p3-title">เกมทายเลข</h2>
-    <p class="p3-text">ยังไม่ได้ใส่ฟีเจอร์ — กดปุ่มเพื่อทดสอบว่าไฟล์นี้ทำงาน</p>
-    <button class="p3-btn">ทดสอบ</button>
+    <h2 class="p3-title">สุ่มเมนูข้าวเที่ยง</h2>
+    <p class="p3-text">คิดไม่ออกว่าจะกินอะไร กดปุ่มเลย</p>
+    <button class="p3-btn">สุ่มเมนู</button>
     <p class="p3-out"></p>
   `;
 
+  const menu = ["กะเพราหมูไข่ดาว", "ข้าวมันไก่", "ก๋วยเตี๋ยวต้มยำ", "ส้มตำไก่ย่าง", "ข้าวผัดหมู"];
   const btn = root.querySelector(".p3-btn");
   const out = root.querySelector(".p3-out");
-  let count = 0;
   btn.addEventListener("click", function () {
-    count++;
-    out.textContent = "ส่วนที่ 3 ทำงานแล้ว " + count + " ครั้ง";
+    const i = Math.floor(Math.random() * menu.length);
+    out.textContent = "วันนี้กิน: " + menu[i];
   });
   // ===== จบส่วนตัวอย่าง =====
 })();
