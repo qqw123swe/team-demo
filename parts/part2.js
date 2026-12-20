@@ -1,4 +1,4 @@
-// ส่วนที่ 2 — เจ้าของ: ________  ฟีเจอร์: ________
+// ส่วนที่ 2 — เจ้าของ: ฟ้า  ฟีเจอร์: นับถอยหลังวันสอบ
 // กติกาของทีม:
 //   1) แก้เฉพาะไฟล์ parts/part2.js และ parts/part2.css เท่านั้น
 //   2) ทำงานเฉพาะใน <section id="part2"> (ตัวแปร root ด้านล่าง)
@@ -9,20 +9,34 @@
   const root = document.getElementById("part2");
   if (!root) return;
 
-  // ===== วางโค้ดฟีเจอร์ของคุณแทนที่ตัวอย่างข้างล่างนี้ =====
   root.innerHTML = `
-    <h2 class="p2-title">ส่วนที่ 2</h2>
-    <p class="p2-text">ยังไม่ได้ใส่ฟีเจอร์ — กดปุ่มเพื่อทดสอบว่าไฟล์นี้ทำงาน</p>
-    <button class="p2-btn">ทดสอบ</button>
+    <h2 class="p2-title">นับถอยหลังวันสอบ</h2>
+    <p class="p2-text">เลือกวันสอบ แล้วกดปุ่ม จะรู้ว่าเหลือเวลาอ่านหนังสืออีกกี่วัน</p>
+    <input class="p2-date" type="date">
+    <button class="p2-btn">นับวัน</button>
     <p class="p2-out"></p>
   `;
 
+  const dateBox = root.querySelector(".p2-date");
   const btn = root.querySelector(".p2-btn");
   const out = root.querySelector(".p2-out");
-  let count = 0;
+
   btn.addEventListener("click", function () {
-    count++;
-    out.textContent = "ส่วนที่ 2 ทำงานแล้ว " + count + " ครั้ง";
+    if (dateBox.value === "") {
+      out.textContent = "เลือกวันสอบก่อนนะ";
+      return;
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const examDay = new Date(dateBox.value + "T00:00:00");
+    const days = Math.round((examDay - today) / 86400000);
+
+    if (days > 0) {
+      out.textContent = "เหลืออีก " + days + " วัน สู้ ๆ!";
+    } else if (days === 0) {
+      out.textContent = "วันนี้วันสอบ โชคดีนะ!";
+    } else {
+      out.textContent = "วันสอบผ่านไปแล้ว " + (-days) + " วัน";
+    }
   });
-  // ===== จบส่วนตัวอย่าง =====
 })();
